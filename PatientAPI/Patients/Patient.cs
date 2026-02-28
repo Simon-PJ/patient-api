@@ -1,4 +1,4 @@
-﻿namespace PatientAPI.Models
+﻿namespace PatientAPI.Patients
 {
     public class Patient
     {
