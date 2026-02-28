@@ -1,3 +1,5 @@
+using PatientAPI.Patients;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
@@ -7,6 +9,8 @@ builder.Services.AddControllers();
 builder.Services.AddOpenApi();
 
 builder.Services.AddEndpointsApiExplorer();
+
+builder.Services.AddTransient<IPatientRepository, PatientRepository>();
 
 var app = builder.Build();
 
