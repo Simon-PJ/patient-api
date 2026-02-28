@@ -8,13 +8,14 @@ namespace PatientAPI.Tests
 {
     public class PatientsControllerTests
     {
+        private readonly Mock<ILogger<PatientsController>> loggerMock = new();
+        private readonly Mock<IPatientRepository> patientRepoMock = new();
+
         [Fact]
         public void GetsPatientById()
         {
             var patient = new PatientBuilder().WithId(1).Build();
-            var loggerMock = new Mock<ILogger<PatientsController>>();
 
-            var patientRepoMock = new Mock<IPatientRepository>();
             patientRepoMock.Setup(repo => repo.GetPatient(patient.Id)).Returns(patient);
 
             var controller = new PatientsController(loggerMock.Object, patientRepoMock.Object);
@@ -27,6 +28,20 @@ namespace PatientAPI.Tests
 
             patientResult.Should().NotBeNull();
             patientResult.Should().BeEquivalentTo(patient);
+        }
+
+        [Fact]
+        public void PatientIdNotInDatabase()
+        {
+            var patientId = 2;
+
+            patientRepoMock.Setup(repo => repo.GetPatient(patientId)).Returns((Patient?)null);
+
+            var controller = new PatientsController(loggerMock.Object, patientRepoMock.Object);
+
+            var result = controller.GetPatient(patientId);
+
+            result.Should().BeOfType<NotFoundObjectResult>();
         }
     }
 }

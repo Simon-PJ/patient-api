@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
 
 namespace PatientAPI.Patients
@@ -19,6 +20,12 @@ namespace PatientAPI.Patients
         public IActionResult GetPatient(int patientId)
         {
             var patient = _patientRepository.GetPatient(patientId);
+
+            if (patient == null)
+            {
+                return NotFound($"No patient was found for the id: {patientId}");
+            }
+
             return Ok(patient);
         }
     }

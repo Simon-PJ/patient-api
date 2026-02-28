@@ -11,9 +11,6 @@
             { 99, new Patient { Id = 99, NHSNumber = "000 000 000", Name = "Craig Johnson", DateOfBirth = DateTime.Parse("17/12/91"), GPPractice = "Largechester" } },
         };
 
-        public Patient GetPatient(int patientId)
-        {
-            return patients[patientId];
-        }
+        public Patient? GetPatient(int patientId) => patients.ContainsKey(patientId) ? patients[patientId] : null;
     }
 }
