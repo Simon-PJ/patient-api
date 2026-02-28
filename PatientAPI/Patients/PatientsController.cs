@@ -18,12 +18,18 @@ namespace PatientAPI.Patients
         [HttpGet("{patientId}")]
         public IActionResult GetPatient(int patientId)
         {
+            _logger.LogInformation($"Request received for patient info for id {patientId}");
+
             var patient = _patientRepository.GetPatient(patientId);
 
             if (patient == null)
             {
-                return NotFound($"No patient was found for the id: {patientId}");
+                _logger.LogInformation($"No patient was found for the id {patientId}");
+                return NotFound($"No patient was found for the id {patientId}");
             }
+
+            // We don't want to log the full patient because we don't want personal info in the logs
+            _logger.LogInformation($"Successful retrieval of patient info for id {patientId}");
 
             return Ok(patient);
         }
