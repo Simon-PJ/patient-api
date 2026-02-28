@@ -1,0 +1,31 @@
+{
+	"info": {
+		"_postman_id": "03bdf1ad-2097-4c02-a37c-ca8071cc4aa7",
+		"name": "NHS Fleet Interview",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "48254171",
+		"_collection_link": "https://simonpjmobile-6054334.postman.co/workspace/Simon's-Workspace~87bed7de-ee6f-4e12-84da-ace9305ce3a7/collection/48254171-03bdf1ad-2097-4c02-a37c-ca8071cc4aa7?action=share&source=collection_link&creator=48254171"
+	},
+	"item": [
+		{
+			"name": "Get patient",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:5221/patients/1",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5221",
+					"path": [
+						"patients",
+						"1"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
