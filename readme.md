@@ -31,3 +31,7 @@ A cache would be a good idea in an enterprise solution in order to:
 In the solution I have used a memory cache. Depending on the traffic our service sees this cache might take up a lot of memory. In an enterprise system we will probably want to offload it from the service into an external cache. Redis is commonly used and cloud providers offer managed options.
 
 We would need to do an investigation as to optimal time to live for the cache. For the data we currently have, my assumption would be that it would rarely change. GP practice will _occasionally_ change and name might also on occasion (marriage etc.). Therefore I would guess that we can retain results in cache for a long period of time.
+
+### Data Concerns
+
+We are exposing quite a lot of personal data via the endpoint. I would question whether we need to return all of it together. The answer may be yes: it may be that the use case for this endpoint is to populate the personal details page of an NHS app, but equally the answer may be no. Maybe NHS Number and Name are needed at the same time, but DOB is never needed for that call. In that case, it would be better to add extra endpoints to only expose what is needed at the time.
