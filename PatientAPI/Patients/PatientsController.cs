@@ -15,6 +15,7 @@ namespace PatientAPI.Patients
             _patientFacade = patientFacade;
         }
 
+        // If public we will want to do some sort of auth. See readme
         [HttpGet("{patientId}")]
         public async Task<IActionResult> GetPatient(int patientId)
         {
