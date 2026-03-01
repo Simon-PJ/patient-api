@@ -1,7 +1,11 @@
-﻿namespace PatientAPI.Patients
+﻿using PatientAPI.Exceptions;
+
+namespace PatientAPI.Patients
 {
     public class PatientRepository : IPatientRepository
     {
+        private const bool ThrowException = false;
+
         private readonly Dictionary<int, Patient> patients = new Dictionary<int, Patient>
         {
             { 1, new Patient { Id = 1, NHSNumber = "111 111 1111", Name = "Alfred Smith", DateOfBirth = new DateTime(40, 1, 1), GPPractice = "Largechester" } },
@@ -11,6 +15,14 @@
             { 99, new Patient { Id = 99, NHSNumber = "000 000 000", Name = "Craig Johnson", DateOfBirth = new DateTime(91, 12, 17), GPPractice = "Largechester" } },
         };
 
-        public Patient? GetPatient(int patientId) => patients.ContainsKey(patientId) ? patients[patientId] : null;
+        public Patient? GetPatient(int patientId)
+        {
+            if (ThrowException)
+            {
+                throw new DatabaseException("Could not connect to database");
+            }
+
+            return patients.ContainsKey(patientId) ? patients[patientId] : null;
+        }
     }
 }
