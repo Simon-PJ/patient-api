@@ -16,7 +16,7 @@ My assumption is the patient ID is an int because it would directly map to an au
 
 In an enterprise system we may be bound to an existing database schema. e.g. its common for older systems to have a large SQL database which houses _everything_. If this was a new service, we might instead look to have its own datastore. As it stands, we basically have a key/value situation. We want to be able to find patient records, given a patient id. In this scenario a database such as DynamoDB or Azure Cosmos could be a good fit.
 
-### Authentication & Autherisation
+### Authentication & Authorisation
 
 If this service is internal facing only, and we call it from services only within the internal network then we might get away without any auth or something simple like an API key. However, if we go outside this boundary we certainly something more robust.
 
