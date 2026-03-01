@@ -21,3 +21,13 @@ In an enterprise system we may be bound to an existing database schema. e.g. its
 If this service is internal facing only, and we call it from services only within the internal network then we might get away without any auth or something simple like an API key. However, if we go outside this boundary we certainly something more robust.
 
 A likely option is to use JWTs. Web API gives us in built functionality to handle them. We would need to select a suitable identity provider to supply tokens. In AWS I would look at Cognito - Azure will likely have an equivalent.
+
+### Cache
+
+A cache would be a good idea in an enterprise solution in order to:
+1. Increase perfomance by making less database calls (slower) and more cache calls (fast)
+2. Potentially save money in a cloud environment by making less billable db calls
+
+In the solution I have used a memory cache. Depending on the traffic our service sees this cache might take up a lot of memory. In an enterprise system we will probably want to offload it from the service into an external cache. Redis is commonly used and cloud providers offer managed options.
+
+We would need to do an investigation as to optimal time to live for the cache. For the data we currently have, my assumption would be that it would rarely change. GP practice will _occasionally_ change and name might also on occasion (marriage etc.). Therefore I would guess that we can retain results in cache for a long period of time.

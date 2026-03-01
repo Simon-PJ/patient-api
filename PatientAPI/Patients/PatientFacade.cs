@@ -22,7 +22,7 @@ namespace PatientAPI.Patients
 
         public async Task<Patient?> GetPatient(int patientId)
         {
-            // In an enterprise system we might look to offload this from memory anduse an external cache such as Redis
+            // In an enterprise system we might look to offload this from memory anduse an external cache such as Redis. See readme
             return await _cache.GetOrCreateAsync($"patient_{patientId}", async entry =>
             {
                 entry.AbsoluteExpirationRelativeToNow = TimeSpan.FromSeconds(CacheTtlmins);
