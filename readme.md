@@ -9,4 +9,3 @@ My assumption is the patient ID is an int because it would directly map to an au
 TODO:
 - describe auth considerations
 - talk about database options
-- cache?

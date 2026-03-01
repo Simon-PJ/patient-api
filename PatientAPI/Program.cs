@@ -14,6 +14,8 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddExceptionHandler<ExceptionHandler>();
 builder.Services.AddProblemDetails();
 
+builder.Services.AddMemoryCache();
+
 builder.Services.AddTransient<IPatientRepository, PatientRepository>();
 builder.Services.AddTransient<PatientFacade>();
 

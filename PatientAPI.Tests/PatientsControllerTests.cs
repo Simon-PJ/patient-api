@@ -1,5 +1,6 @@
 ﻿using FluentAssertions;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Caching.Memory;
 using Microsoft.Extensions.Logging;
 using Moq;
 using PatientAPI.Exceptions;
@@ -11,11 +12,12 @@ namespace PatientAPI.Tests
     {
         private readonly Mock<ILogger<PatientsController>> _loggerMock = new();
         private readonly Mock<IPatientRepository> _patientRepoMock = new();
+        private readonly MemoryCache _cache = new(new MemoryCacheOptions());
         private readonly PatientFacade _patientFacade;
 
         public PatientsControllerTests()
         {
-            _patientFacade = new PatientFacade(_patientRepoMock.Object);
+            _patientFacade = new PatientFacade(_patientRepoMock.Object, _cache);
         }
 
         [Fact]
@@ -65,6 +67,22 @@ namespace PatientAPI.Tests
             var result = await controller.GetPatient(patient.Id);
 
             result.Should().BeOfType<OkObjectResult>();
+        }
+
+        [Fact]
+        public async Task ResultsAreCached()
+        {
+            var patient = new PatientBuilder().WithId(1).Build();
+
+            _patientRepoMock.Setup(repo => repo.GetPatient(patient.Id)).Returns(patient);
+
+            var controller = new PatientsController(_loggerMock.Object, _patientFacade);
+
+            var result = await controller.GetPatient(patient.Id);
+
+            var cachedPatient = _cache.Get("patient_1");
+
+            cachedPatient.Should().BeEquivalentTo(patient);
         }
     }
 }
