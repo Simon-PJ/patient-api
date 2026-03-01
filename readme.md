@@ -10,11 +10,11 @@ A postman collection has been included in the root of the repo. It has a single 
 
 ### Patient ID
 
-My assumption is the patient ID is an int because it would directly map to an auto incrementing primay key in the database. If we expose an int to the outside world via the get method however, it can be quite easy to guess and get records for patients. This is less of a problem if the service is internal facing only and sits within a private network.
+My assumption is the patient ID is an int because it would directly map to an auto incrementing primay key in the database. However, if we expose an int to the outside world via the get method, it can be quite easy to guess and get records for patients. This is less of a problem if the service is internal facing only and sits within a private network.
 
 ### Database
 
-In an enterprise system we may be bound to an existing database schema. e.g. its common for older systems to have a large SQL database which houses _everything_. If this was a new service, we might instead look to have its own datastore. As it stands, we basically have a key/value situation. We want to be able to find patient records, given a patient id. In this scenario a database such as DynamoDB or Azure Cosmos could be a good fit.
+In an enterprise system we may be bound to an existing database schema. e.g. its common for older systems to have a large SQL database which houses _everything_. If this was a new service, we might instead look to have its own datastore. As it stands, we basically have a key/value situation. We want to be able to find patient records, given a patient id. In this scenario a nosql key/value database such as DynamoDB or Azure Cosmos could be a good fit.
 
 ### Authentication & Authorisation
 
@@ -35,3 +35,7 @@ We would need to do an investigation as to optimal time to live for the cache. F
 ### Data Concerns
 
 We are exposing quite a lot of personal data via the endpoint. I would question whether we need to return all of it together. The answer may be yes: it may be that the use case for this endpoint is to populate the personal details page of an NHS app, but equally the answer may be no. Maybe NHS Number and Name are needed at the same time, but DOB is never needed for that call. In that case, it would be better to add extra endpoints to only expose what is needed at the time.
+
+### Observability
+
+As it stands, there are a few logs in the API. In an enterprise system we would want to expand on that. We could add traces and metrics to give different insights as to what is going on. We could potentially decrease the number of logs we hold off the back of this, saving space and money depending on our obserbility solution. We could look to an observability platform to give us nice ways to view these things, create dashboards, and setup alerts. Grafana would be a common choice.
