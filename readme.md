@@ -6,6 +6,10 @@
 
 A postman collection has been included in the root of the repo. It has a single call to test the GetPatient endpoint.
 
+## Further testing
+
+I like to include some integration/end to end tests for my applications. For an API like this, it would likely be running the endpoint, calling it through http/s like a real consumer, and using a real database (or as close to the real thing as possible). I'd include less cases for these kind of tests, but they do give a lot of confidence that the system is working as intended.
+
 ## Enterprise considerations
 
 ### Patient ID
