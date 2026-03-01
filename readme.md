@@ -39,3 +39,14 @@ We are exposing quite a lot of personal data via the endpoint. I would question 
 ### Observability
 
 As it stands, there are a few logs in the API. In an enterprise system we would want to expand on that. We could add traces and metrics to give different insights as to what is going on. We could potentially decrease the number of logs we hold off the back of this, saving space and money depending on our obserbility solution. We could look to an observability platform to give us nice ways to view these things, create dashboards, and setup alerts. Grafana would be a common choice.
+
+### Rate limiting
+
+We may want to guard against consumers making too many requests too fast. This may be to stop a consumer using more than their fair share of the service resources and impacting performance for other consumers, or it may be to guard against malicious requests. We can configure web api to perform rate limiting, or we could handle it outside the API via a load balancer, for example.
+
+### Scaling
+
+There may come a time where our current solution does not handle the amount of traffic our service is receiving. If that happened there are a few ways we can scale depending on the bottle neck. Some examples might be:
+
+- If the service is hitting CPU/memory limits, we might look to deploying replicas. We could put a load balance in front of these instances and to start and direct traffic evenly.
+- The database might be the bottleneck. If using a SQL database for example and we have a single instance, all reads and writes would be hitting the same database. We could introduce some read replicas to separate reads and writes. Having multiple read replicas would distribute the read load better.
