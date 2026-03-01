@@ -2,25 +2,32 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Logging;
 using Moq;
+using PatientAPI.Exceptions;
 using PatientAPI.Patients;
 
 namespace PatientAPI.Tests
 {
     public class PatientsControllerTests
     {
-        private readonly Mock<ILogger<PatientsController>> loggerMock = new();
-        private readonly Mock<IPatientRepository> patientRepoMock = new();
+        private readonly Mock<ILogger<PatientsController>> _loggerMock = new();
+        private readonly Mock<IPatientRepository> _patientRepoMock = new();
+        private readonly PatientFacade _patientFacade;
+
+        public PatientsControllerTests()
+        {
+            _patientFacade = new PatientFacade(_patientRepoMock.Object);
+        }
 
         [Fact]
-        public void GetsPatientById()
+        public async Task GetsPatientById()
         {
             var patient = new PatientBuilder().WithId(1).Build();
 
-            patientRepoMock.Setup(repo => repo.GetPatient(patient.Id)).Returns(patient);
+            _patientRepoMock.Setup(repo => repo.GetPatient(patient.Id)).Returns(patient);
 
-            var controller = new PatientsController(loggerMock.Object, patientRepoMock.Object);
+            var controller = new PatientsController(_loggerMock.Object, _patientFacade);
 
-            var result = controller.GetPatient(patient.Id);
+            var result = await controller.GetPatient(patient.Id);
 
             result.Should().BeOfType<OkObjectResult>();
 
@@ -31,17 +38,33 @@ namespace PatientAPI.Tests
         }
 
         [Fact]
-        public void PatientIdNotInDatabase()
+        public async Task PatientIdNotInDatabase()
         {
             var patientId = 2;
 
-            patientRepoMock.Setup(repo => repo.GetPatient(patientId)).Returns((Patient?)null);
+            _patientRepoMock.Setup(repo => repo.GetPatient(patientId)).Returns((Patient?)null);
 
-            var controller = new PatientsController(loggerMock.Object, patientRepoMock.Object);
+            var controller = new PatientsController(_loggerMock.Object, _patientFacade);
 
-            var result = controller.GetPatient(patientId);
+            var result = await controller.GetPatient(patientId);
 
             result.Should().BeOfType<NotFoundObjectResult>();
+        }
+
+        [Fact]
+        public async Task RetriesDatabaseOnError()
+        {
+            var patient = new PatientBuilder().WithId(1).Build();
+
+            _patientRepoMock
+                .SetupSequence(repo => repo.GetPatient(patient.Id))
+                .Throws(new DatabaseException("Database down"))
+                .Returns(patient);
+
+            var controller = new PatientsController(_loggerMock.Object, _patientFacade);
+            var result = await controller.GetPatient(patient.Id);
+
+            result.Should().BeOfType<OkObjectResult>();
         }
     }
 }

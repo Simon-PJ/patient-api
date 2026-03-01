@@ -7,20 +7,20 @@ namespace PatientAPI.Patients
     public class PatientsController : ControllerBase
     {
         private readonly ILogger<PatientsController> _logger;
-        private readonly IPatientRepository _patientRepository;
+        private readonly PatientFacade _patientFacade;
 
-        public PatientsController(ILogger<PatientsController> logger, IPatientRepository patientRepository)
+        public PatientsController(ILogger<PatientsController> logger, PatientFacade patientFacade)
         {
             _logger = logger;
-            _patientRepository = patientRepository;
+            _patientFacade = patientFacade;
         }
 
         [HttpGet("{patientId}")]
-        public IActionResult GetPatient(int patientId)
+        public async Task<IActionResult> GetPatient(int patientId)
         {
             _logger.LogInformation($"Request received for patient info for id {patientId}");
 
-            var patient = _patientRepository.GetPatient(patientId);
+            var patient = await _patientFacade.GetPatient(patientId);
 
             if (patient == null)
             {
